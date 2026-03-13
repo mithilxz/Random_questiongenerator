@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>StudyGen</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#0f172a;
+color:#e2e8f0;
+overflow-x:hidden;
+}
+
+/* GRID BACKGROUND */
+
+.grid-bg{
+position:fixed;
+width:100%;
+height:100%;
+background-image:
+linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size:70px 70px;
+z-index:-4;
+}
+
+/* SOFT GLOW BACKGROUND */
+
+.bg{
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 20% 30%, #0ea5a4, transparent 45%),
+radial-gradient(circle at 80% 70%, #6366f1, transparent 45%);
+filter:blur(140px);
+z-index:-3;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:rgba(15,23,42,0.85);
+backdrop-filter:blur(10px);
+z-index:10;
+}
+
+.logo{
+display:flex;
+align-items:center;
+font-family:'Space Grotesk',sans-serif;
+font-size:20px;
+font-weight:600;
+}
+
+.logo span{
+margin-left:10px;
+}
+
+nav a{
+color:#cbd5e1;
+text-decoration:none;
+margin-left:30px;
+}
+
+nav a:hover{
+color:white;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+}
+
+.hero h1{
+font-family:'Space Grotesk',sans-serif;
+font-size:64px;
+background:linear-gradient(90deg,#22d3ee,#6366f1);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero-desc{
+margin-top:25px;
+font-size:20px;
+color:#cbd5e1;
+max-width:720px;
+line-height:1.7;
+letter-spacing:0.3px;
+}
+
+.highlight{
+background:linear-gradient(90deg,#22d3ee,#6366f1);
+-webkit-background-clip:text;
+color:transparent;
+font-weight:500;
+}
+
+/* BUTTONS */
+
+.cta{
+margin-top:40px;
+display:flex;
+gap:20px;
+}
+
+button{
+padding:14px 34px;
+border:none;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.start{
+background:#22c55e;
+color:white;
+}
+
+.login{
+background:#6366f1;
+color:white;
+}
+
+button:hover{
+transform:scale(1.07);
+}
+
+/* SECTION */
+
+section{
+padding:120px 12%;
+text-align:center;
+}
+
+h2{
+font-family:'Space Grotesk',sans-serif;
+font-size:40px;
+margin-bottom:30px;
+}
+
+/* QUESTION PREVIEW */
+
+.preview-box{
+background:#1e293b;
+border-radius:14px;
+padding:40px;
+max-width:650px;
+margin:auto;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.subject{
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+.question{
+font-size:20px;
+margin-bottom:20px;
+}
+
+.generate{
+background:#22c55e;
+color:white;
+padding:12px 28px;
+border-radius:30px;
+}
+
+/* FEATURES */
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.feature{
+background:#1e293b;
+padding:35px;
+border-radius:14px;
+border:1px solid rgba(255,255,255,0.1);
+transition:0.3s;
+}
+
+.feature:hover{
+transform:translateY(-6px);
+border-color:#38bdf8;
+}
+
+.feature h3{
+color:#22d3ee;
+margin-bottom:10px;
+}
+
+/* WHY SECTION */
+
+.reasons{
+display:flex;
+gap:40px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.reasons div{
+background:#1e293b;
+padding:30px;
+border-radius:14px;
+width:260px;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+/* HOW IT WORKS */
+
+.steps{
+display:flex;
+gap:40px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.step{
+background:#1e293b;
+padding:30px;
+border-radius:14px;
+width:260px;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.step h3{
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+/* STATS */
+
+.stats{
+display:flex;
+gap:60px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.stat h2{
+font-size:48px;
+color:#22d3ee;
+}
+
+.stat p{
+color:#94a3b8;
+}
+
+/* CONNECT */
+
+.links{
+margin-top:20px;
+display:flex;
+gap:40px;
+justify-content:center;
+}
+
+.links a{
+color:#22d3ee;
+text-decoration:none;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:50px;
+color:#94a3b8;
+}
+
+/* RIPPLE CANVAS */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="grid-bg"></div>
+<div class="bg"></div>
+
+<nav>
+
+<div class="logo">
+
+<svg width="36" height="36" viewBox="0 0 100 100">
+<defs>
+<linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:#22d3ee"/>
+<stop offset="100%" style="stop-color:#6366f1"/>
+</linearGradient>
+</defs>
+
+<circle cx="50" cy="50" r="42" stroke="url(#grad1)" stroke-width="6" fill="none"/>
+<text x="50%" y="58%" text-anchor="middle"
+fill="url(#grad1)"
+font-size="40"
+font-family="Space Grotesk"
+font-weight="700">S</text>
+
+</svg>
+
+<span>StudyGen</span>
+
+</div>
+
+<div>
+<a href="/login">Login</a>
+<a href="/register">Register</a>
+</div>
+
+</nav>
+
+<canvas id="water"></canvas>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Your Exam Practice Engine</h1>
+
+<p class="hero-desc">
+
+StudyGen turns your question database into an 
+<span class="highlight">intelligent exam engine</span>.
+
+<br><br>
+
+Instantly generate practice questions that help students learn faster,
+practice smarter, and prepare with confidence.
+
+</p>
+
+<div class="cta">
+<a href="/login"><button class="start">Start Generating</button></a>
+<a href="/register"><button class="login">Create Account</button></a>
+</div>
+
+</section>
+
+<!-- QUESTION PREVIEW -->
+
+<section>
+
+<h2>Instant Question Generation</h2>
+
+<div class="preview-box">
+
+<p class="subject">Subject: Machine Learning</p>
+
+<p class="question">
+Explain the concept of Bias and Variance in Machine Learning.
+</p>
+
+<button class="generate">Generate Another Question</button>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section>
+
+<h2>Features</h2>
+
+<div class="features">
+
+<div class="feature">
+<h3>Dynamic Question Generation</h3>
+<p>Generate MCQ and descriptive questions instantly.</p>
+</div>
+
+<div class="feature">
+<h3>Multiple Subjects</h3>
+<p>Access questions from different subjects easily.</p>
+</div>
+
+<div class="feature">
+<h3>MongoDB Powered</h3>
+<p>Questions are randomly fetched from database.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- WHY -->
+
+<section>
+
+<h2>Why StudyGen</h2>
+
+<div class="reasons">
+
+<div>
+<h3>⚡ Instant Questions</h3>
+<p>No need to manually search for questions.</p>
+</div>
+
+<div>
+<h3>📚 Organized Database</h3>
+<p>All questions stored in MongoDB.</p>
+</div>
+
+<div>
+<h3>🎯 Exam Focused</h3>
+<p>Practice smarter with randomized questions.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section>
+
+<h2>How It Works</h2>
+
+<div class="steps">
+
+<div class="step">
+<h3>1. Choose Subject</h3>
+<p>Select the subject you want to practice.</p>
+</div>
+
+<div class="step">
+<h3>2. Select Type</h3>
+<p>Choose MCQ or descriptive questions.</p>
+</div>
+
+<div class="step">
+<h3>3. Generate</h3>
+<p>The system fetches a random question instantly.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section>
+
+<h2>Platform Stats</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h2>10K+</h2>
+<p>Questions Stored</p>
+</div>
+
+<div class="stat">
+<h2>25+</h2>
+<p>Subjects</p>
+</div>
+
+<div class="stat">
+<h2>5K+</h2>
+<p>Students Practicing</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONNECT -->
+
+<section>
+
+<h2>Connect With Us</h2>
+
+<div class="links">
+<a href="#">GitHub</a>
+<a href="#">LinkedIn</a>
+<a href="#">Email</a>
+</div>
+
+</section>
+
+<footer>
+
+© 2026 StudyGen — Built for smarter learning
+
+</footer>
+
+<script>
+
+const canvas=document.getElementById("water")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let ripples=[]
+
+class Ripple{
+
+constructor(x,y){
+this.x=x
+this.y=y
+this.r=0
+this.a=0.4
+}
+
+update(){
+this.r+=2
+this.a-=0.01
+}
+
+draw(){
+ctx.beginPath()
+ctx.arc(this.x,this.y,this.r,0,Math.PI*2)
+ctx.strokeStyle="rgba(34,211,238,"+this.a+")"
+ctx.lineWidth=2
+ctx.stroke()
+}
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+ripples.forEach((r,i)=>{
+
+r.update()
+r.draw()
+
+if(r.a<=0){
+ripples.splice(i,1)
+}
+
+})
+
+requestAnimationFrame(animate)
+
+}
+
+animate()
+
+window.addEventListener("mousemove",(e)=>{
+ripples.push(new Ripple(e.clientX,e.clientY))
+})
+
+</script>
+
+</body>
+</html>

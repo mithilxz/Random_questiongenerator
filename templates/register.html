@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>StudyGen Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0f172a;
+color:white;
+overflow:hidden;
+}
+
+/* GRID BACKGROUND */
+
+.grid-bg{
+position:fixed;
+width:100%;
+height:100%;
+background-image:
+linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size:70px 70px;
+z-index:-3;
+}
+
+/* GLOW BACKGROUND */
+
+.bg{
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 20% 30%, #0ea5a4, transparent 45%),
+radial-gradient(circle at 80% 70%, #6366f1, transparent 45%);
+filter:blur(140px);
+z-index:-2;
+}
+
+/* REGISTER CARD */
+
+.register-container{
+width:440px;
+padding:55px;
+background:rgba(30,41,59,0.9);
+backdrop-filter:blur(14px);
+border-radius:16px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.08);
+box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* LOGO */
+
+.logo{
+display:flex;
+justify-content:center;
+align-items:center;
+margin-bottom:18px;
+font-family:'Space Grotesk',sans-serif;
+font-size:22px;
+}
+
+.logo span{
+margin-left:10px;
+}
+
+/* HEADINGS */
+
+h2{
+font-family:'Space Grotesk',sans-serif;
+margin-bottom:6px;
+}
+
+.subtitle{
+font-size:13px;
+color:#cbd5e1;
+margin-bottom:20px;
+}
+
+/* INPUTS */
+
+input{
+width:100%;
+padding:14px;
+margin-top:14px;
+border-radius:8px;
+border:1px solid rgba(255,255,255,0.08);
+background:#1e293b;
+color:white;
+outline:none;
+font-size:14px;
+transition:0.25s;
+}
+
+input::placeholder{
+color:#94a3b8;
+}
+
+input:focus{
+border-color:#22d3ee;
+box-shadow:0 0 8px rgba(34,211,238,0.3);
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:14px;
+margin-top:28px;
+border:none;
+border-radius:8px;
+background:linear-gradient(90deg,#22d3ee,#6366f1);
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+/* LOGIN LINK */
+
+.login-link{
+margin-top:18px;
+font-size:13px;
+color:#cbd5e1;
+}
+
+.login-link a{
+color:#22d3ee;
+text-decoration:none;
+}
+
+.login-link a:hover{
+text-decoration:underline;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="grid-bg"></div>
+<div class="bg"></div>
+
+<div class="register-container">
+
+<div class="logo">
+
+<svg width="32" height="32" viewBox="0 0 100 100">
+
+<defs>
+<linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:#22d3ee"/>
+<stop offset="100%" style="stop-color:#6366f1"/>
+</linearGradient>
+</defs>
+
+<circle cx="50" cy="50" r="42" stroke="url(#grad1)" stroke-width="6" fill="none"/>
+
+<text x="50%" y="58%" text-anchor="middle"
+fill="url(#grad1)"
+font-size="40"
+font-family="Space Grotesk"
+font-weight="700">S</text>
+
+</svg>
+
+<span>StudyGen</span>
+
+</div>
+
+<h2>Create Account</h2>
+<p class="subtitle">Register to start practicing</p>
+
+<form method="POST" action="/register">
+
+<input type="text" name="fullname" placeholder="Full Name" required>
+
+<input type="email" name="email" placeholder="Email Address" required>
+
+<input type="text" name="username" placeholder="Username" required>
+
+<input type="password" id="password" name="password" placeholder="Password" onkeyup="checkPassword()" required>
+
+<p id="strength"></p>
+
+<input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+<button type="submit">Register</button>
+
+<p class="login-link">
+Already have an account? <a href="/login">Login here</a>
+</p>
+
+</form>
+
+</div>
+<script>
+
+function checkPassword(){
+
+let password=document.getElementById("password").value;
+
+let strength="Weak";
+
+if(password.length>8 && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[!@#$%^&*]/.test(password)){
+strength="Strong";
+}
+else if(password.length>6){
+strength="Medium";
+}
+
+document.getElementById("strength").innerText="Strength: "+strength;
+
+}
+
+</script>
+</body>
+</html>

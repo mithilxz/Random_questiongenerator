@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>StudyGen Question</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+/* BACKGROUND */
+
+body{
+background:#0f172a;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+}
+
+/* GRID */
+
+.grid-bg{
+position:fixed;
+width:100%;
+height:100%;
+background-image:
+linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size:70px 70px;
+z-index:-3;
+}
+
+/* GLOW */
+
+.bg{
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 20% 30%, #0ea5a4, transparent 45%),
+radial-gradient(circle at 80% 70%, #6366f1, transparent 45%);
+filter:blur(140px);
+z-index:-2;
+}
+
+/* CARD */
+
+.container{
+width:760px;
+padding:50px;
+background:rgba(30,41,59,0.9);
+border-radius:16px;
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(14px);
+box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* LOGO */
+
+.logo{
+display:flex;
+align-items:center;
+font-family:'Space Grotesk',sans-serif;
+font-size:20px;
+margin-bottom:25px;
+}
+
+.logo span{
+margin-left:10px;
+}
+
+/* SUBJECT */
+
+.subject{
+font-size:14px;
+color:#94a3b8;
+margin-bottom:12px;
+}
+
+/* QUESTION */
+
+.question{
+font-size:24px;
+font-weight:500;
+margin-bottom:30px;
+line-height:1.5;
+}
+
+/* OPTIONS */
+
+.options label{
+display:block;
+margin-bottom:12px;
+background:#1e293b;
+padding:14px;
+border-radius:8px;
+cursor:pointer;
+transition:0.25s;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.options label:hover{
+border-color:#22d3ee;
+transform:translateY(-2px);
+}
+
+.options input{
+margin-right:10px;
+}
+
+/* TEXTAREA */
+
+textarea{
+width:100%;
+height:150px;
+padding:14px;
+border-radius:8px;
+border:1px solid rgba(255,255,255,0.08);
+background:#1e293b;
+color:white;
+margin-top:10px;
+font-size:14px;
+resize:none;
+}
+
+textarea:focus{
+outline:none;
+border-color:#22d3ee;
+}
+
+/* BUTTON */
+
+button{
+margin-top:25px;
+padding:12px 28px;
+background:linear-gradient(90deg,#22d3ee,#6366f1);
+border:none;
+border-radius:8px;
+color:white;
+cursor:pointer;
+font-size:14px;
+transition:0.25s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+/* RESULT */
+
+.result{
+margin-top:20px;
+padding:20px;
+background:#1e293b;
+border-radius:10px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+/* LINKS */
+
+.links{
+margin-top:30px;
+display:flex;
+justify-content:space-between;
+}
+
+.links a{
+color:#cbd5e1;
+text-decoration:none;
+font-size:14px;
+}
+
+.links a:hover{
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="grid-bg"></div>
+<div class="bg"></div>
+
+<div class="container">
+
+<div class="logo">
+
+<svg width="28" height="28" viewBox="0 0 100 100">
+
+<defs>
+<linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:#22d3ee"/>
+<stop offset="100%" style="stop-color:#6366f1"/>
+</linearGradient>
+</defs>
+
+<circle cx="50" cy="50" r="42" stroke="url(#grad1)" stroke-width="6" fill="none"/>
+
+<text x="50%" y="58%" text-anchor="middle"
+fill="url(#grad1)"
+font-size="40"
+font-family="Space Grotesk"
+font-weight="700">S</text>
+
+</svg>
+
+<span>StudyGen</span>
+
+</div>
+
+<div class="subject">
+{{.Subject}}
+</div>
+
+<div class="question">
+{{.Question}}
+</div>
+
+<!-- MCQ SECTION -->
+
+{{if eq .Type "mcq"}}
+
+<form method="POST">
+
+<div class="options">
+
+{{range .Options}}
+
+<label>
+<input type="radio" name="user_answer" value="{{.}}">
+{{.}}
+</label>
+
+{{end}}
+
+</div>
+
+<button type="submit">Submit Answer</button>
+
+</form>
+
+{{end}}
+
+<!-- DESCRIPTIVE SECTION -->
+
+{{if eq .Type "descriptive"}}
+
+<form method="POST">
+
+<label>Your Answer</label>
+
+<textarea name="user_answer" placeholder="Write your answer here..."></textarea>
+
+<button type="submit">Submit Answer</button>
+
+</form>
+
+{{end}}
+
+<!-- RESULT -->
+
+{{if .UserAnswer}}
+
+<div class="result">
+
+<p><b>Your Answer:</b></p>
+<p>{{.UserAnswer}}</p>
+
+<br>
+
+<p><b>Expected Answer:</b></p>
+<p>{{.Expected}}</p>
+
+</div>
+
+{{end}}
+
+<div class="links">
+
+<a href="/dashboard">← Dashboard</a>
+
+<a href="/dashboard">Next Question →</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

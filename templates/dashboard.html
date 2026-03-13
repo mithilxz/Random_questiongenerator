@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>StudyGen Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+/* BODY */
+
+body{
+background:#0f172a;
+min-height:100vh;
+color:white;
+}
+
+/* GRID BACKGROUND */
+
+.grid-bg{
+position:fixed;
+width:100%;
+height:100%;
+background-image:
+linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size:70px 70px;
+z-index:-3;
+}
+
+/* GLOW */
+
+.bg{
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 20% 30%, #0ea5a4, transparent 45%),
+radial-gradient(circle at 80% 70%, #6366f1, transparent 45%);
+filter:blur(140px);
+z-index:-2;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 60px;
+background:rgba(15,23,42,0.8);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+display:flex;
+align-items:center;
+font-family:'Space Grotesk',sans-serif;
+font-size:18px;
+}
+
+.logo span{
+margin-left:10px;
+}
+
+.logout{
+text-decoration:none;
+color:#cbd5e1;
+font-size:14px;
+}
+
+.logout:hover{
+color:white;
+}
+
+/* CARD */
+
+.container{
+max-width:720px;
+margin:90px auto;
+padding:50px;
+background:rgba(30,41,59,0.9);
+border-radius:16px;
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(14px);
+box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* TEXT */
+
+.container h1{
+font-size:32px;
+margin-bottom:12px;
+font-family:'Space Grotesk',sans-serif;
+}
+
+.container p{
+color:#cbd5e1;
+line-height:1.6;
+margin-bottom:30px;
+}
+
+/* LABELS */
+
+label{
+display:block;
+margin-top:20px;
+margin-bottom:8px;
+font-weight:500;
+}
+
+/* SELECT */
+
+select{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid rgba(255,255,255,0.08);
+background:#1e293b;
+color:white;
+font-size:14px;
+}
+
+select:focus{
+outline:none;
+border-color:#22d3ee;
+}
+
+/* BUTTON */
+
+button{
+margin-top:30px;
+padding:13px 30px;
+background:linear-gradient(90deg,#22d3ee,#6366f1);
+border:none;
+border-radius:8px;
+color:white;
+font-size:14px;
+cursor:pointer;
+transition:0.25s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+/* FOOTER */
+
+.footer{
+text-align:center;
+margin-top:50px;
+font-size:13px;
+color:#94a3b8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="grid-bg"></div>
+<div class="bg"></div>
+
+<nav>
+
+<div class="logo">
+
+<svg width="26" height="26" viewBox="0 0 100 100">
+
+<defs>
+<linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:#22d3ee"/>
+<stop offset="100%" style="stop-color:#6366f1"/>
+</linearGradient>
+</defs>
+
+<circle cx="50" cy="50" r="42" stroke="url(#grad1)" stroke-width="6" fill="none"/>
+
+<text x="50%" y="58%" text-anchor="middle"
+fill="url(#grad1)"
+font-size="40"
+font-family="Space Grotesk"
+font-weight="700">S</text>
+
+</svg>
+
+<span>StudyGen</span>
+
+</div>
+
+<a href="/login" class="logout">Logout</a>
+
+</nav>
+
+
+<div class="container">
+
+<h1>Generate Practice Question</h1>
+
+<p>
+Choose the subject and question type to generate a practice question.
+</p>
+
+<form action="/question" method="GET">
+
+<label>Subject</label>
+
+<select name="subject">
+
+<option value="Machine Learning">Machine Learning</option>
+<option value="Go Programming">Go Programming</option>
+<option value="Compiler Design">Compiler Design</option>
+
+</select>
+
+
+<label>Question Type</label>
+
+<select name="type" id="questionType" onchange="toggleMarks()">
+
+<option value="mcq">MCQ</option>
+<option value="descriptive">Descriptive</option>
+
+</select>
+
+
+<div id="marksSection">
+
+<label>Marks</label>
+
+<select name="marks">
+
+<option value="2">2 Marks</option>
+<option value="5">5 Marks</option>
+<option value="10">10 Marks</option>
+
+</select>
+
+</div>
+
+<button type="submit">Generate Question</button>
+
+</form>
+
+</div>
+
+
+<div class="footer">
+© StudyGen — Practice Smarter
+</div>
+
+
+<script>
+
+function toggleMarks(){
+
+var type=document.getElementById("questionType").value;
+
+var marks=document.getElementById("marksSection");
+
+if(type==="mcq"){
+
+marks.style.display="none";
+
+}else{
+
+marks.style.display="block";
+
+}
+
+}
+
+toggleMarks();
+
+</script>
+
+</body>
+</html>
